@@ -15,3 +15,11 @@ nnoremap <leader>bp :bprevious<CR>
 " Copy to and paste from the system clipboard
 xnoremap <leader>y "+y
 nnoremap <leader>p "+p
+
+" Jump to start (first non-blank) and end of line
+nnoremap H ^
+nnoremap L $
+xnoremap H ^
+xnoremap L $
+onoremap H ^
+onoremap L $
