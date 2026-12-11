@@ -280,8 +280,10 @@ pending task_gamma
 
   diw or daw    删除整个词 or 删除词及相关空白
   ci" or ca"    修改双引号内部 or 连同双引号一起修改
-  di( or da(    删除圆括号内部 or 连同圆括号一起删除
-  ci[ or ci{    修改方括号内部 or 花括号内部
+  cib or cab    修改圆括号内部 or 连同圆括号一起修改
+  ciB or caB    修改花括号内部 or 连同花括号一起修改（B 大写）
+  ci[ or ca[    修改方括号内部 or 连同方括号一起修改
+  dib or dab    删除圆括号内部 or 连同圆括号一起删除
   vip or dip    选中段落内部 or 删除段落内部
   yi" or ya"    复制双引号内文本 or 连同双引号一起复制
   yi' or ya'    复制单引号内文本 or 连同单引号一起复制
@@ -296,10 +298,13 @@ pending task_gamma
       对引号、括号、标签，a 带包围符；对词、句子、段落，a 带相关空白。
       i 并非去掉对象内部原有的空格：yi( 会原样保留括号内的空白。
       将 y 换成 d、c，范围含义保持一致；也可先用 vi(、va( 观察选区。
-      不要把 ci( 当成改当前“词”：它选的是一整个括号内部。
+      ib = i( = i)，ab = a( = a)，范围是圆括号。
+      iB = i{ = i}，aB = a{ = a}，范围是花括号。
 
 任务：光标放在引号内容中，用 ci" 改成 hello（保留引号）。
-      在圆括号里面分别试 di(、u、da(、u。
+      光标放在 alpha 上，用 cib 输入 delta，再按 Esc，得到 call(delta)。
+      用 u 撤销后，在圆括号内分别试 dib、u、dab、u，比较括号是否保留。
+      光标放在 color 上，用 ciB 输入 enabled: true，再按 Esc，得到 settings = {enabled: true}。
       用 ci[ 将数组内容改为 10, 20。选中末尾段落，观察空行界限。
 
 练习10-开始
@@ -649,8 +654,10 @@ TODO learn macro
   aW        yaW       daW       caW        整个 WORD，含相关空白
   i"        yi"       di"       ci"        双引号内部
   a"        ya"       da"       ca"        双引号及内部
-  i(        yi(       di(       ci(        圆括号内部
-  a(        ya(       da(       ca(        圆括号及内部
+  ib        yib       dib       cib        圆括号内部（同 i(）
+  ab        yab       dab       cab        圆括号及内部（同 a(）
+  iB        yiB       diB       ciB        花括号内部（同 i{）
+  aB        yaB       daB       caB        花括号及内部（同 a{）
   ip        yip       dip       cip        段落内部
   ap        yap       dap       cap        段落及相邻空行
   $         y$        d$        c$         当前光标到行尾
@@ -660,7 +667,7 @@ TODO learn macro
   t,        yt,       dt,       ct,        向右到逗号前，保留逗号
 
 这些组合怎么推出来：
-  会 ye，就能推 de or ce；会 yi(，就能推 di( or ci( or vi(。
+  会 ye，就能推 de or ce；会 yib，就能推 dib or cib or vib。
   会 iw，还能推 guiw or gUiw；会 ap，还能推 =ap or >ap。
   在复杂范围上先用 v 加移动，或 vi( or va( 预览选区，再 y or d or c。
 
@@ -804,7 +811,8 @@ Another paragraph starts here.
 方向：w or b 前后找词首，e or ge 前后找词尾；W or B or E or gE 按 WORD。
 范围：移动从当前位置出发；iw or aw 选整个词，iW or aW 选整个 WORD。
 边界：i 取内部，a 带边界或相关空白；引号、括号、段落都可组合。
-推导：ye or de or ce；yge or dge or cge；yiw or diw or ciw；yaw or daw or caw；yi( or di( or ci(。
+括号：cib or cab 改圆括号内部 or 整体；ciB or caB 改花括号内部 or 整体。
+推导：ye or de or ce；yge or dge or cge；yiw or diw or ciw；yaw or daw or caw；yib or dib or cib。
 整行：yy or dd or cc；次数：3yy、d2w、2d3w（两边次数相乘）。
 精确查找：f or F 到字符，t or T 到字符前后；; or , 同向 or 反向重复查找。
 重复：. 重复修改；n or N 重复搜索；@@ 重复宏。
