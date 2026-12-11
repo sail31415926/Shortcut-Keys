@@ -415,13 +415,16 @@ view_target: center this line with zz
 --------------------------------------
   >> or <<      当前行增加 or 减少一层缩进
   3>>           从当前行起给三行增加一层缩进
+  >iB or <iB    给花括号内部的行增加 or 减少一层缩进（同 >i{ or <i{）
+  >ip or <ip    给当前段落增加 or 减少一层缩进
   V 选中后 > or <  给选区增加 or 减少一层缩进
   ==            根据文件类型给当前行自动缩进
   = 配合范围    自动缩进该范围，例如选中行后按 =
 
 任务：先执行 :set shiftwidth=4 expandtab，设置每层四个空格。
       用 >> 缩进 print 行，再 << 还原。
-      选中三条 item，用 > 和 < 练习。
+      光标放在 alpha(); 上，用 >iB 加深块内两行的缩进，再用 <iB 还原。
+      光标放在 item_two 上，用 >ip 和 <ip 调整整段；也可以用 V 选中三条 item 后按 > 或 <。
       本文件是纯文本；代码自动缩进可先 :set filetype=python，再选中代码按 =。
       自动缩进效果取决于 Vim 的缩进配置，手动 > or < 不受此限制。
 
@@ -429,9 +432,15 @@ view_target: center this line with zz
 if ready:
 print("hello")
 
+if (ready) {
+    alpha();
+    beta();
+}
+
 item_one
 item_two
 item_three
+
 练习14-结束
 
 
