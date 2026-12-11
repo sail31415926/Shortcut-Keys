@@ -535,7 +535,10 @@ durian
 
   Ctrl+w 再 v          左右分屏（同 :vsplit）
   Ctrl+w 再 s          上下分屏（同 :split）
-  Ctrl+w 再 h or j or k or l    切到左 or 下 or 上 or 右窗口
+  Ctrl+w 再 h          聚焦左边的窗口
+  Ctrl+w 再 j          聚焦下方的窗口
+  Ctrl+w 再 k          聚焦上方的窗口
+  Ctrl+w 再 l          聚焦右边的窗口
   Ctrl+w 再 w          循环切换窗口
   Ctrl+w 再 p          回到上一个访问过的窗口
 
@@ -547,7 +550,9 @@ durian
 
   Ctrl+w 再 r          在当前窗口所在的同一行或同一列内轮换位置（向右 or 向下）
   Ctrl+w 再 x          与下一窗口交换位置（没有下一个时与上一个交换）
-  Ctrl+w 再 K or H     把当前窗口移到最上方 or 最左侧；两个分屏时可切换上下 or 左右布局
+  Ctrl+w 再 K          把当前窗口移到最上方，占满宽度；左右两窗会改成上下布局
+  Ctrl+w 再 H          把当前窗口移到最左侧，占满高度；上下两窗会改成左右布局
+      大写 K、H 的按法：松开 Ctrl+w 后，再按 Shift+k 或 Shift+h。先分成两个窗口观察布局变化。
   Ctrl+w 再 c          关闭当前窗口（同 :close）
   Ctrl+w 再 o          只保留当前窗口（同 :only；未保存修改可能阻止关闭）
   :q or :qa            关闭当前窗口 or 退出所有窗口
@@ -558,9 +563,10 @@ durian
   :b 编号              切换到指定缓冲区
 
 任务：先 :w 保存，再按 Ctrl+w v 左右分屏，把两个窗口移动到不同练习区。
-      用 Ctrl+w w 来回切换，用 Ctrl+w p 试着返回上次访问的窗口。
+      用 Ctrl+w h 或 Ctrl+w l 聚焦左右窗口，再用 Ctrl+w p 返回上次访问的窗口。
       用 Ctrl+w > 加宽当前窗口，再用 Ctrl+w = 恢复均分。
-      用 Ctrl+w r 轮换两窗位置，再用 Ctrl+w K 切成上下布局，最后用 Ctrl+w c 关闭一个窗口。
+      用 Ctrl+w r 轮换两窗位置，再用 Ctrl+w K 切成上下布局。
+      用 Ctrl+w j 或 Ctrl+w k 聚焦上下窗口，最后用 Ctrl+w c 关闭一个窗口。
       额外：:e /tmp/vim-extra.txt，新建一点内容并 :w；用 :ls 找回训练文件。
 
 练习19-开始
