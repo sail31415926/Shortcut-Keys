@@ -531,20 +531,36 @@ durian
 
 19 [ ] 分屏、缓冲区、多个文件 —— 按需要练
 -----------------------------------------
-  :split or :vsplit    将当前文件水平 or 垂直分屏
+以下 Ctrl+w 是窗口命令前缀。在普通模式按 Ctrl+w，松开后再按后面的键。
+
+  Ctrl+w 再 v          左右分屏（同 :vsplit）
+  Ctrl+w 再 s          上下分屏（同 :split）
   Ctrl+w 再 h or j or k or l    切到左 or 下 or 上 or 右窗口
   Ctrl+w 再 w          循环切换窗口
-  Ctrl+w 再 =          让窗口大小均匀	(不常用)
-  :close               关闭当前窗口
-  :only                只保留当前窗口（未保存修改可能阻止关闭）
+  Ctrl+w 再 p          回到上一个访问过的窗口
+
+  Ctrl+w 再 =          均分窗口大小
+  Ctrl+w 再 _          将当前窗口高度拉到最大
+  Ctrl+w 再 |          将当前窗口宽度拉到最大
+  Ctrl+w 再 + or -     增加 or 减少当前窗口高度
+  Ctrl+w 再 > or <     增加 or 减少当前窗口宽度
+
+  Ctrl+w 再 r          在当前窗口所在的同一行或同一列内轮换位置（向右 or 向下）
+  Ctrl+w 再 x          与下一窗口交换位置（没有下一个时与上一个交换）
+  Ctrl+w 再 K or H     把当前窗口移到最上方 or 最左侧；两个分屏时可切换上下 or 左右布局
+  Ctrl+w 再 c          关闭当前窗口（同 :close）
+  Ctrl+w 再 o          只保留当前窗口（同 :only；未保存修改可能阻止关闭）
+  :q or :qa            关闭当前窗口 or 退出所有窗口
   :e /tmp/文件名       打开另一个文件
   :ls                  查看缓冲区列表
   :bn or :bnext        切换到下一个缓冲区（Buffer Next）
   :bp or :bprevious    切换到上一个缓冲区（Buffer Previous）
   :b 编号              切换到指定缓冲区
 
-任务：先 :w 保存，再 :vsplit，把两个窗口移动到不同练习区。
-      用 Ctrl+w w 来回切换，最后 :close 关闭其中一个。
+任务：先 :w 保存，再按 Ctrl+w v 左右分屏，把两个窗口移动到不同练习区。
+      用 Ctrl+w w 来回切换，用 Ctrl+w p 试着返回上次访问的窗口。
+      用 Ctrl+w > 加宽当前窗口，再用 Ctrl+w = 恢复均分。
+      用 Ctrl+w r 轮换两窗位置，再用 Ctrl+w K 切成上下布局，最后用 Ctrl+w c 关闭一个窗口。
       额外：:e /tmp/vim-extra.txt，新建一点内容并 :w；用 :ls 找回训练文件。
 
 练习19-开始
