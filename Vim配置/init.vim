@@ -1,4 +1,3 @@
-inoremap jk <Esc>
 
 let mapleader = " "
 
