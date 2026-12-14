@@ -1,0 +1,23 @@
+;; Kanata 配置文件（已对照官方 jtroo/kanata 文档）
+;; 效果：轻点 CapsLock = Esc，长按 / 组合键 = 左 Ctrl
+
+(defcfg
+  ;; 必须开启，否则未写在 defsrc 里的其他按键无法触发 tap-hold-press 的即时组合判定
+  process-unmapped-keys yes
+)
+
+(defsrc
+  caps
+)
+
+(defalias
+  ;; 参数说明：(tap-hold-press <tap-repress-timeout> <hold-timeout> <轻点按键> <长按按键>)
+  ;; - 第 1 个参数 0：禁用“轻点后立即按住重复 Esc”，避免刚按完 Esc 马上按 Ctrl+C 被误判
+  ;; - 第 2 个参数 200：单独按住超过 200ms 自动判定为长按 Ctrl（组合其他键会立刻触发 Ctrl，无需等 200ms）
+  ;; - 轻点 = esc，长按 = lctl（左 Ctrl）
+  cap (tap-hold-press 0 200 esc lctl)
+)
+
+(deflayer base
+  @cap
+)
