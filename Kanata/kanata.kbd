@@ -2,8 +2,9 @@
 ;; 效果：轻点 CapsLock = Esc，长按 / 组合键 = 左 Ctrl
 
 (defcfg
-  ;; 必须开启，否则未写在 defsrc 里的其他按键无法触发 tap-hold-press 的即时组合判定
-  process-unmapped-keys yes
+  ;; 小键盘回车直通，避免 Windows 状态检查误清 KpEnter。
+  ;; 其余按键仍能触发 tap-hold-press 的即时组合判定。
+  process-unmapped-keys (all-except kprt)
 )
 
 (defsrc
