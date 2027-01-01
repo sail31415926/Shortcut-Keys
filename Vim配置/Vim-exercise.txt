@@ -538,8 +538,8 @@ durian
 练习18-结束
 
 
-19 [ ] 分屏、缓冲区、多个文件 —— 按需要练
------------------------------------------
+19 [ ] 分屏、缓冲区、多文件切换 —— 按需要练
+-------------------------------------------
 以下 Ctrl+w 是窗口命令前缀。在普通模式按 Ctrl+w，松开后再按后面的键。
 
   Ctrl+w 再 v          左右分屏（同 :vsplit）
@@ -568,23 +568,59 @@ durian
   Ctrl+w 再 c          关闭当前窗口（同 :close）
   Ctrl+w 再 o          只保留当前窗口（同 :only；未保存修改可能阻止关闭）
   :q or :qa            关闭当前窗口 or 退出所有窗口
-  :e /tmp/文件名       打开另一个文件
-  :ls                  查看缓冲区列表
+
+  :e 文件名            打开（Edit）另一个文件，例如 :e init.vim 或 :e vim-extra.txt
+  :ls                  查看缓冲区列表（List；% 表示当前文件，# 表示轮换/上一个文件）
+  Ctrl+^ or Ctrl+6     在当前文件和上一个文件之间来回切换（基本等价于 :e #）
+  :e # or :b #         编辑 or 切换到轮换文件（# 代表上一个文件）
   :bn or :bnext        切换到下一个缓冲区（Buffer Next）
   :bp or :bprevious    切换到上一个缓冲区（Buffer Previous）
-  :b 编号              切换到指定缓冲区
+  :b 编号              切换到指定编号的缓冲区
+  :b 文件名片段        按文件名切换缓冲区（支持按 Tab 补全）
+  :bd or :bdelete      从缓冲区列表关闭当前文件（只卸出内存，不删除硬盘文件）
+  gf                   打开光标下的文件路径（Go to File）；用 Ctrl+^ 或 Ctrl+o 返回
 
-任务：先 :w 保存，再按 Ctrl+w v 左右分屏，把两个窗口移动到不同练习区。
-      用 Ctrl+w h 或 Ctrl+w l 聚焦左右窗口，再用 Ctrl+w p 返回上次访问的窗口。
-      用 Ctrl+w > 加宽当前窗口，再用 Ctrl+w = 恢复均分。
-      用 Ctrl+w r 轮换两窗位置，再用 Ctrl+w K 切成上下布局。
-      用 Ctrl+w j 或 Ctrl+w k 聚焦上下窗口，最后用 Ctrl+w c 关闭一个窗口。
-      额外：:e /tmp/vim-extra.txt，新建一点内容并 :w；用 :ls 找回训练文件。
+  :tabe 文件名         在新标签页打开文件（Tab Edit；:tabnew 开空标签页）
+  gt or gT             切到下一个 or 上一个标签页（Go to Tab；2gt 跳到第 2 个标签页）
+  :tabc or :tabclose   关闭当前标签页（只剩最后一个标签页时不会关闭）
+
+构成与注意：
+  三层概念：缓冲区（Buffer）是内存里打开的文件；窗口（Window，Ctrl+w）是分屏视口；
+  标签页（Tab）是一组窗口布局。
+  命令缩写：:e = edit，:b = buffer，:ls = list，:bd = buffer delete，
+  gf = go to file，:tabe = tab edit，gt = go to next tab（大写 gT 反向）。
+  符号代号：% 表示当前文件，# 表示轮换（上一个）文件。由于 ASCII 控制码没有 Ctrl+#，
+  Vim 用 Ctrl+^ 切换轮换文件；美式键盘上 ^ 在数字 6 上方，多数终端直接按 Ctrl+6 即可。
+  经典 Vim 默认开启 nohidden，当前文件有未保存修改时切缓冲区会提示先 :w（或 :set hidden）；
+  Neovim 默认允许隐藏未保存缓冲区，但 :bd 仍会阻止关闭未保存修改的缓冲区。
+
+任务：
+  A. 分屏与窗口：先 :w 保存，再按 Ctrl+w v 左右分屏，把两个窗口移动到不同练习区。
+     用 Ctrl+w h 或 Ctrl+w l 聚焦左右窗口，再用 Ctrl+w p 返回上次访问的窗口。
+     用 Ctrl+w > 加宽当前窗口，再用 Ctrl+w = 恢复均分。
+     用 Ctrl+w r 轮换两窗位置，再用 Ctrl+w K 切成上下布局。
+     用 Ctrl+w j 或 Ctrl+w k 聚焦上下窗口，最后用 Ctrl+w c 关闭一个窗口。
+  B. 两文件来回切（gf 与 Ctrl+^ / Ctrl+6）：
+     若在本目录打开本文件，把光标移到下面实践区的 init.vim 上按 gf 打开它
+     （若在其他目录练副本，先用 :e vim-extra.txt 打开一个新文件并 :w）。
+     连按几次 Ctrl+^（或 Ctrl+6）在两文件间一键切换，再试一次 :e # 和 :b # 对比效果。
+  C. 缓冲区列表与切换（:ls、:bn、:bp、:b、:bd）：
+     用 :e vim-extra.txt 新建一个临时文件，随便写两行后 :w 保存。
+     用 :ls 查看编号与 %、# 标记；依次试 :bn、:bp、:b 编号 和 :b 片段（按 Tab 补全）切回本文件。
+     切回 vim-extra.txt 后执行 :bd 将它从缓冲区列表关闭，再 :ls 确认已移出（练完可删掉该临时文件）。
+  D. 标签页切换（:tabe、gt、gT、:tabc）：
+     执行 :tabe init.vim（或 :tabnew）打开新标签页，用 gt、gT 来回切换，再试 1gt 跳回第 1 个标签页。
+     切到新标签页后用 :tabc（或 :q）关闭它。
 
 练习19-开始
+目标文件（把光标放在下一行文件名上按 gf 打开）：
+init.vim
+
 我练过的窗口操作：
 
-我练过的缓冲区操作：
+我练过的文件与缓冲区切换操作：
+
+我练过的标签页操作：
 
 练习19-结束
 
@@ -856,12 +892,16 @@ Another paragraph starts here.
 标记：ma 设置；'a 回该行首非空白；`a 回精确位置；大写标记可跨文件。
 结构：% 配对括号；[( or [{ 找包围自己的左括号；{ or } 前后段落。
 视图：Ctrl+d or Ctrl+u 半屏；zz or zt or zb 调整当前行位置；gj or gk 按显示行移动。
-检查：:reg 0 看复制结果；:changes 看修改位置；:jumps 看跳转历史。
+切文件：Ctrl+^（或 Ctrl+6）切上一个文件；:ls 看列表，:bn or :bp or :b 切换，:bd 关缓冲；gf 跳光标文件；gt or gT 切标签页。
+检查：:reg 0 看复制结果；:changes 看修改位置；:jumps 看跳转历史；:ls 看缓冲区。
 特例：非空白上的 cw 按 ce；yw or dw 在行末有特殊规则；g 不统一表示反向。
 帮助：Esc → :help 命令名；边界查 :help word、:help exclusive。
 
-核对依据：本机 Vim 帮助 motion.txt、change.txt、insert.txt。
+核对依据：本机 Vim 帮助 motion.txt、change.txt、insert.txt、editing.txt、windows.txt、tabpage.txt。
 在线参考（Vim 帮助）：
 https://vimhelp.org/motion.txt.html
 https://vimhelp.org/change.txt.html
 https://vimhelp.org/insert.txt.html
+https://vimhelp.org/editing.txt.html
+https://vimhelp.org/windows.txt.html
+https://vimhelp.org/tabpage.txt.html
