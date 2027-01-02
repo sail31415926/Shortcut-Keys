@@ -19,6 +19,21 @@ VIM 快捷键训练场：从常用到进阶
 小目标：每天练 10～15 分钟，每个任务重复三次，尽量不碰鼠标和方向键。
 完成后在该节的 [ ] 中用 r 把空格换成 x，记录进度。
 
+章节导览（按阶段练习，直接用 /练习编号-开始 跳转）
+--------------------------------------------------
+一、基础高频（先熟这 8 节）：
+  01 模式/保存退出  02 基本移动/行号  03 删除/撤销      04 复制/粘贴/剪切
+  05 按词移动/重复  06 替换/修改      07 搜索/括号跳转  08 可视选择
+二、效率进阶：
+  09 点命令重复     10 文本对象       11 替换命令       12 行内精确查找
+  13 翻屏/视图/跳转历史
+三、代码与批量编辑：
+  14 缩进/对齐/快速注释  15 合并行/大小写/数字增减  16 块选择（批量改多行）
+四、寄存器、宏、多文件与工具：
+  17 标记与寄存器大全    18 宏录制     19 分屏/缓冲区/多文件  20 全局命令/帮助
+五、综合实战与规律专题：
+  21 实战：SSH 配置  22 实战：日志与代码  23 组合规律总览  24 跳转专项练习
+
 
 01 [ ] 模式切换、输入、保存、退出 —— 最常用
 -------------------------------------------
@@ -412,8 +427,8 @@ view_target: center this line with zz
 练习13-结束
 
 
-14 [ ] 缩进与自动对齐 —— 写代码时较常用
---------------------------------------
+14 [ ] 缩进、自动对齐与快速注释 —— 写代码时较常用
+------------------------------------------------
   >> or <<      当前行增加 or 减少一层缩进
   3>>           从当前行起给三行增加一层缩进
   >iB or <iB    给花括号内部的行增加 or 减少一层缩进（同 >i{ or <i{）
@@ -422,12 +437,27 @@ view_target: center this line with zz
   ==            根据文件类型给当前行自动缩进
   = 配合范围    自动缩进该范围，例如选中行后按 =
 
-任务：先执行 :set shiftwidth=4 expandtab，设置每层四个空格。
-      用 >> 缩进 print 行，再 << 还原。
-      光标放在 alpha(); 上，用 >iB 加深块内两行的缩进，再用 <iB 还原。
-      光标放在 item_two 上，用 >ip 和 <ip 调整整段；也可以用 V 选中三条 item 后按 > 或 <。
-      本文件是纯文本；代码自动缩进可先 :set filetype=python，再选中代码按 =。
-      自动缩进效果取决于 Vim 的缩进配置，手动 > or < 不受此限制。
+  gcc           注释 or 取消注释当前行（3gcc 作用三行）
+  gc 配合范围   按移动或文本对象注释/取消注释，例如 gcip（整段）、gc2j（下两行）
+  V 选中后 gc   批量注释 or 取消注释选中的多行
+  gcgc          取消光标所在整块连续注释（dgc 可直接删除整块注释）
+
+注意：
+  本文件是纯文本；练自动缩进和快速注释前，先执行 :set filetype=python（它会同时设置
+  commentstring 为 # %s；若想改用 //，可执行 :set commentstring=//\ %s）。
+  Neovim 0.10+ 原生内置 gc / gcc，开箱即用；经典 Vim 9.1+ 需先执行 :packadd comment
+  （或写入配置文件）启用；老版本无 gc 时，可用第 16 节块选择（Ctrl+v → I → # → Esc）兜底。
+
+任务：
+  A. 缩进与对齐：先执行 :set shiftwidth=4 expandtab，设置每层四个空格。
+     用 >> 缩进 print 行，再 << 还原。
+     光标放在 alpha(); 上，用 >iB 加深块内两行的缩进，再用 <iB 还原。
+     光标放在 item_two 上，用 >ip 和 <ip 调整整段；也可以用 V 选中三条 item 后按 > 或 <。
+     执行 :set filetype=python，再选中代码按 = 体验自动缩进（手动 > or < 不受配置限制）。
+  B. 快速注释：在 :set filetype=python 状态下（经典 Vim 先 :packadd comment）：
+     把光标放到下面 comment_one 上按 gcc 注释，再按一次 gcc 取消注释。
+     在 comment_one 上按 gcip 注释整段三行，再用 gcgc 一次取消整块注释。
+     最后用 V 选中两行，按 gc 切换注释状态；练完可用 :set filetype= 还原纯文本。
 
 练习14-开始
 if ready:
@@ -441,6 +471,10 @@ if (ready) {
 item_one
 item_two
 item_three
+
+comment_one = 1
+comment_two = 2
+comment_three = 3
 
 练习14-结束
 
@@ -475,7 +509,7 @@ count = 10
   d             删除整个选中块
 
 任务：光标放到第一行 apple 的 a，Ctrl+v，再 2j，选中三行首字母。
-      按 I，输入 #，按 Esc，给三行统一加 #。
+      按 I，输入 #，按 Esc，给三行统一加 #（这也是老 Vim 无 gc 时的通用批量注释法）。
       用 u 撤销。再从行首选择三行的编号列，按 d 删除编号。
       注意 Ctrl+v 在部分终端被绑定为粘贴；可试 Ctrl+q。
 
@@ -737,7 +771,7 @@ TODO learn macro
 
 第一步：先选“做什么”。
   y 复制；d 删除；c 修改（删除后进入插入模式）。
-  gu 改小写；gU 改大写；= 自动缩进；> or < 增加 or 减少缩进。
+  gu 改小写；gU 改大写；= 自动缩进；> or < 增加 or 减少缩进；gc 注释 or 取消注释。
 
 第二步：再选“多大范围”。
   移动：从当前光标出发，到移动命令的目的地；边界有包含／不包含之分。
@@ -780,7 +814,7 @@ TODO learn macro
   y2aw            复制两个词及相关空白；iw 的计数还会计入词间空白
   "ayiw           将整个词复制到寄存器 a，随后 "ap 取出
   "_diw           删除整个词并丢到黑洞寄存器，保留原来准备粘贴的内容
-  yy or dd or cc  重复操作符表示整行：复制行 or 删除行 or 修改行
+  yy or dd or cc or gcc  重复操作符表示整行：复制行 or 删除行 or 修改行 or 注释行
   3yy or 3dd      作用于当前行起的三行
 
 边界规律与常见特例：
@@ -909,7 +943,7 @@ Another paragraph starts here.
 
 常用组合速查：按规律记，不逐个死背
 ================================
-操作：y 复制；d 删除；c 删除后输入；gu or gU 改小写 or 大写。
+操作：y 复制；d 删除；c 删除后输入；gu or gU 改小写 or 大写；gc or gcc 注释/取消注释。
 方向：w or b 前后找词首，e or ge 前后找词尾；W or B or E or gE 按 WORD。
 范围：移动从当前位置出发；iw or aw 选整个词，iW or aW 选整个 WORD。
 边界：i 取内部，a 带边界或相关空白；引号、括号、段落都可组合。
@@ -930,7 +964,7 @@ Another paragraph starts here.
 特例：非空白上的 cw 按 ce；yw or dw 在行末有特殊规则；g 不统一表示反向。
 帮助：Esc → :help 命令名；边界查 :help word、:help exclusive。
 
-核对依据：本机 Vim 帮助 motion.txt、change.txt、insert.txt、editing.txt、windows.txt、tabpage.txt。
+核对依据：本机 Vim 帮助 motion.txt、change.txt、insert.txt、editing.txt、windows.txt、tabpage.txt、various.txt。
 在线参考（Vim 帮助）：
 https://vimhelp.org/motion.txt.html
 https://vimhelp.org/change.txt.html
@@ -938,3 +972,4 @@ https://vimhelp.org/insert.txt.html
 https://vimhelp.org/editing.txt.html
 https://vimhelp.org/windows.txt.html
 https://vimhelp.org/tabpage.txt.html
+https://vimhelp.org/various.txt.html
