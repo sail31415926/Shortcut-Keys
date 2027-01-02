@@ -34,7 +34,7 @@ VIM 快捷键训练场：从常用到进阶
 五、综合实战与规律专题：
   21 实战：SSH 配置  22 实战：日志与代码  23 组合规律总览  24 跳转专项练习
 六、生态扩展参考（不与纯 Vim 混淆）：
-  25 Neovim 原生与 LazyVim 常用扩展（按需查阅）
+  25 Neovim 原生、VSCodeVim/Surround 与 LazyVim 常用扩展（按需查阅）
 
 
 01 [ ] 模式切换、输入、保存、退出 —— 最常用
@@ -906,10 +906,10 @@ Another paragraph starts here.
 练习24-结束
 
 
-25 [ ] 生态扩展参考：Neovim 原生与 LazyVim —— 按需查阅，不与纯 Vim 混淆
------------------------------------------------------------------------
-说明：本节收纳的不是传统纯 Vim 通用快捷键，而是 Neovim 原生扩展与 LazyVim 生态常用键，
-      避免与前面 01～24 节的通用 Vim 练习混淆。常用项已标“（高频）”。
+25 [ ] 生态扩展参考：Neovim、VSCodeVim 与 LazyVim —— 按需查阅，不与纯 Vim 混淆
+--------------------------------------------------------------------------------
+说明：本节收纳的不是传统纯 Vim 通用快捷键，而是 Neovim 原生、VSCodeVim/Surround 与 LazyVim
+      生态常用键，避免与前面 01～24 节的通用 Vim 练习混淆。常用项已标“（高频）”。
 
 A. Neovim 新版原生内置扩展（0.10～0.12 开箱即用；经典 Vim 默认大多无）
   Y                复制到行尾（高频，等价 y$；经典 Vim 默认是整行 yy）
@@ -926,7 +926,19 @@ A. Neovim 新版原生内置扩展（0.10～0.12 开箱即用；经典 Vim 默�
   grr or gri or grt  LSP 查看引用 or 跳实现 or 跳类型定义
   gO               LSP 查看当前文件文档大纲/符号列表
 
-B. LazyVim 生态常用扩展（默认 <leader> 为空格 Space；停顿可看 which-key 提示）
+B. 通用包围符插件（vim-surround）与 VSCodeVim 默认内置扩展（纯 Vim/Neovim 原生无）
+  ys<范围><符号>   给范围加包围符，如 ysiw" 给当前词加双引号（高频；vim-surround/VSCodeVim/IdeaVim 通用）
+  ds<符号>         删除包围符，如 ds" 删除外层双引号、ds) 删除圆括号（高频；同上）
+  cs<旧><新>       替换包围符，如 cs"' 把双引号改单引号、cs)] 把圆括号改方括号（高频；同上）
+  可视模式 S<符号> 给选中内容两边加上包围符，如选中后按 S"（高频；同上）
+  gh               悬停查看定义/文档/报错（VSCodeVim 专属；Neovim/LazyVim 用 K）
+  gb               多光标选中下一个相同词，等价 Ctrl+D（高频；VSCodeVim 专属）
+  可视模式 af      逐步扩大语法块选区（VSCodeVim 专属；Neovim 0.12 原生用 an / in）
+  gC 配合范围      块注释，如 gCi)（VSCodeVim 扩展；Neovim 原生仅内置行注释 gc / gcc）
+  ii / ai / aI     缩进层级文本对象，如 vii / dai（VSCodeVim 默认内置 vim-indent-object）
+  Shift+Esc        一键关闭补全/悬浮窗/提示框（VSCodeVim 专属）
+
+C. LazyVim 生态常用扩展（默认 <leader> 为空格 Space；停顿可看 which-key 提示）
   Ctrl+h / j / k / l  直接跨分屏切换窗口，省去 Ctrl+w（高频；LazyVim 内置，新版 Vim 无）
   Shift+h or Shift+l  切上一个 or 下一个缓冲区（LazyVim 内置，新版 Vim 无；
                       注意若自配了 H/L 为行首行尾则会冲突）
@@ -937,7 +949,7 @@ B. LazyVim 生态常用扩展（默认 <leader> 为空格 Space；停顿可看 w
   <leader>, or <leader>fb        模糊切换已打开缓冲区（LazyVim 内置，新版 Vim 无）
   <leader>e        开关侧边栏文件树（高频；LazyVim 内置，新版 Vim 无）
   s or S           flash.nvim 两键跳屏幕任意位置（LazyVim 内置，新版 Vim 无；覆盖原生 s）
-  gsa / gsd / gsr  mini.surround 增/删/改包围符，如 gsr"'（高频；LazyVim 内置，新版 Vim 无）
+  gsa / gsd / gsr  mini.surround 增/删/改包围符，如 gsr"'（LazyVim 对 ys/ds/cs 的替代写法；新版 Vim 无）
   ]f or [f         按函数跳转；daf / vif 删或选整个函数（LazyVim 内置，新版 Vim 无）
   gd               LSP 跨文件跳转到定义（高频；新版 Vim 原生 gd 仅本文件简单匹配）
   <leader>cf       格式化当前文件（高频；LazyVim 内置，新版 Vim 无）
@@ -945,16 +957,24 @@ B. LazyVim 生态常用扩展（默认 <leader> 为空格 Space；停顿可看 w
   ]h or [h         跳到下一个 or 上一个 Git 修改块（LazyVim 内置，新版 Vim 无）
   <leader>gg       打开 LazyGit 终端面板（LazyVim 内置，新版 Vim 无）
 
-任务（仅在使用 Neovim 时练）：
-  1. 光标放在下面 copy_from_here 上，按 Y 复制到行尾，再用 :reg 0 确认不是整行复制。
-  2. 用 v 选中 target_phrase，按 * 直接搜索下一处完全相同的选区。
-  3. 在 blank_anchor 行按 [<Space> 和 ]<Space>，观察在不进插入模式的情况下上下插空行。
-  4. 若打开了多个文件，试一次 [b 和 ]b 切换缓冲区。
+任务（按当前所用环境选练）：
+  A. Neovim（或已配对应键位的 VSCodeVim）：
+     1. 光标放在下面 copy_from_here 上，按 Y 复制到行尾，再用 :reg 0 确认不是整行复制。
+     2. 用 v 选中 target_phrase，按 * 直接搜索下一处完全相同的选区。
+     3. 在 blank_anchor 行按 [<Space> 和 ]<Space>，观察在不进插入模式的情况下上下插空行。
+     4. 若打开了多个文件，试一次 [b 和 ]b 切换缓冲区。
+  B. 包围符（VSCodeVim / vim-surround / nvim-surround）：
+     5. 光标放在 wrap_me 上，按 ysiw" 加上双引号；再用 cs"' 改成单引号；最后 ds' 删掉引号。
+     6. 光标放在 keep_inner 上，用 cs)] 把圆括号改成方括号，再用 ds] 删掉方括号。
+        最后用 v 选中 wrap_me 后按 S( 给选区加上圆括号。
 
 练习25-开始
 prefix copy_from_here to end of line
 first target_phrase and second target_phrase
 blank_anchor: insert blank lines above and below
+wrap_me
+"change_quotes"
+(keep_inner)
 练习25-结束
 
 
