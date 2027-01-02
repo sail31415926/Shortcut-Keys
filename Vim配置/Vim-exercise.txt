@@ -33,6 +33,8 @@ VIM 快捷键训练场：从常用到进阶
   17 标记与寄存器大全    18 宏录制     19 分屏/缓冲区/多文件  20 全局命令/帮助
 五、综合实战与规律专题：
   21 实战：SSH 配置  22 实战：日志与代码  23 组合规律总览  24 跳转专项练习
+六、生态扩展参考（不与纯 Vim 混淆）：
+  25 Neovim 原生与 LazyVim 常用扩展（按需查阅）
 
 
 01 [ ] 模式切换、输入、保存、退出 —— 最常用
@@ -904,6 +906,58 @@ Another paragraph starts here.
 练习24-结束
 
 
+25 [ ] 生态扩展参考：Neovim 原生与 LazyVim —— 按需查阅，不与纯 Vim 混淆
+-----------------------------------------------------------------------
+说明：本节收纳的不是传统纯 Vim 通用快捷键，而是 Neovim 原生扩展与 LazyVim 生态常用键，
+      避免与前面 01～24 节的通用 Vim 练习混淆。常用项已标“（高频）”。
+
+A. Neovim 新版原生内置扩展（0.10～0.12 开箱即用；经典 Vim 默认大多无）
+  Y                复制到行尾（高频，等价 y$；经典 Vim 默认是整行 yy）
+  可视模式 * or #  向后 or 向前搜索当前选中的文本（高频）
+  Ctrl+l           刷新屏幕并清除搜索高亮（等价 :noh + 重绘）
+  [<Space> or ]<Space>  在当前行上方 or 下方插空行，保持普通模式（Neovim 0.11+）
+  可视模式 an or in  Treesitter 语法树逐步扩大 or 缩小选区（Neovim 0.12+）
+  [b or ]b         切到上一个 or 下一个缓冲区（高频，等价 :bp / :bn）
+  [q or ]q         上一个 or 下一个 quickfix 报错/搜索结果项
+  [d or ]d         上一个 or 下一个代码诊断（高频）；Ctrl+w d 弹窗看当前行报错详情
+  K                LSP 悬浮查看光标下符号文档（高频，需启用 LSP）
+  grn              LSP 重命名符号（高频，Rename）
+  gra              LSP 代码修复/重构菜单（高频，Code Action）
+  grr or gri or grt  LSP 查看引用 or 跳实现 or 跳类型定义
+  gO               LSP 查看当前文件文档大纲/符号列表
+
+B. LazyVim 生态常用扩展（默认 <leader> 为空格 Space；停顿可看 which-key 提示）
+  Ctrl+h / j / k / l  直接跨分屏切换窗口，省去 Ctrl+w（高频；LazyVim 内置，新版 Vim 无）
+  Shift+h or Shift+l  切上一个 or 下一个缓冲区（LazyVim 内置，新版 Vim 无；
+                      注意若自配了 H/L 为行首行尾则会冲突）
+  <leader>bd       关闭当前缓冲区且不破坏分屏布局（LazyVim 内置，新版 Vim 无）
+  Alt+j or Alt+k   整行或选中多行整体下移 or 上移（LazyVim 内置，新版 Vim 无）
+  <leader><space> or <leader>ff  模糊查找项目文件（高频；LazyVim 内置，新版 Vim 无）
+  <leader>/ or <leader>sg        项目内全局文本搜索 grep（高频；LazyVim 内置，新版 Vim 无）
+  <leader>, or <leader>fb        模糊切换已打开缓冲区（LazyVim 内置，新版 Vim 无）
+  <leader>e        开关侧边栏文件树（高频；LazyVim 内置，新版 Vim 无）
+  s or S           flash.nvim 两键跳屏幕任意位置（LazyVim 内置，新版 Vim 无；覆盖原生 s）
+  gsa / gsd / gsr  mini.surround 增/删/改包围符，如 gsr"'（高频；LazyVim 内置，新版 Vim 无）
+  ]f or [f         按函数跳转；daf / vif 删或选整个函数（LazyVim 内置，新版 Vim 无）
+  gd               LSP 跨文件跳转到定义（高频；新版 Vim 原生 gd 仅本文件简单匹配）
+  <leader>cf       格式化当前文件（高频；LazyVim 内置，新版 Vim 无）
+  <leader>cr or <leader>ca  重命名 or 代码修复（LazyVim 内置，新版 Vim 无；Neovim 原生对应 grn/gra）
+  ]h or [h         跳到下一个 or 上一个 Git 修改块（LazyVim 内置，新版 Vim 无）
+  <leader>gg       打开 LazyGit 终端面板（LazyVim 内置，新版 Vim 无）
+
+任务（仅在使用 Neovim 时练）：
+  1. 光标放在下面 copy_from_here 上，按 Y 复制到行尾，再用 :reg 0 确认不是整行复制。
+  2. 用 v 选中 target_phrase，按 * 直接搜索下一处完全相同的选区。
+  3. 在 blank_anchor 行按 [<Space> 和 ]<Space>，观察在不进插入模式的情况下上下插空行。
+  4. 若打开了多个文件，试一次 [b 和 ]b 切换缓冲区。
+
+练习25-开始
+prefix copy_from_here to end of line
+first target_phrase and second target_phrase
+blank_anchor: insert blank lines above and below
+练习25-结束
+
+
 自由实践区：把你想练的内容粘贴到这里
 ====================================
 这一整块留给你自由编辑。可复制上面的练习文本到这里再做一遍。
@@ -964,7 +1018,7 @@ Another paragraph starts here.
 特例：非空白上的 cw 按 ce；yw or dw 在行末有特殊规则；g 不统一表示反向。
 帮助：Esc → :help 命令名；边界查 :help word、:help exclusive。
 
-核对依据：本机 Vim 帮助 motion.txt、change.txt、insert.txt、editing.txt、windows.txt、tabpage.txt、various.txt。
+核对依据：本机 Vim/Neovim 帮助 motion.txt、change.txt、insert.txt、editing.txt、windows.txt、tabpage.txt、various.txt、vim_diff.txt、lsp.txt、quickfix.txt。
 在线参考（Vim 帮助）：
 https://vimhelp.org/motion.txt.html
 https://vimhelp.org/change.txt.html
