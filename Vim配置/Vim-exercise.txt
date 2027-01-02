@@ -912,30 +912,32 @@ Another paragraph starts here.
       生态常用键，避免与前面 01～24 节的通用 Vim 练习混淆。常用项已标“（高频）”。
 
 A. Neovim 新版原生内置扩展（0.10～0.12 开箱即用；经典 Vim 默认大多无）
-  Y                复制到行尾（高频，等价 y$；经典 Vim 默认是整行 yy）
+  Y                复制到行尾（高频，等价 y$，Yank to end；经典 Vim 默认是整行 yy）
   可视模式 * or #  向后 or 向前搜索当前选中的文本（高频）
   Ctrl+l           刷新屏幕并清除搜索高亮（等价 :noh + 重绘）
   [<Space> or ]<Space>  在当前行上方 or 下方插空行，保持普通模式（Neovim 0.11+）
-  可视模式 an or in  Treesitter 语法树逐步扩大 or 缩小选区（Neovim 0.12+）
-  [b or ]b         切到上一个 or 下一个缓冲区（高频，等价 :bp / :bn）
-  [q or ]q         上一个 or 下一个 quickfix 报错/搜索结果项
-  [d or ]d         上一个 or 下一个代码诊断（高频）；Ctrl+w d 弹窗看当前行报错详情
-  K                LSP 悬浮查看光标下符号文档（高频，需启用 LSP）
-  grn              LSP 重命名符号（高频，Rename）
-  gra              LSP 代码修复/重构菜单（高频，Code Action）
-  grr or gri or grt  LSP 查看引用 or 跳实现 or 跳类型定义
-  gO               LSP 查看当前文件文档大纲/符号列表
+  可视模式 an or in  Treesitter 语法树逐步扩大 or 缩小选区（All/Inner Node；Neovim 0.12+）
+  [b or ]b         切到上一个 or 下一个缓冲区（高频，b = Buffer；等价 :bp / :bn）
+  [q or ]q         上一个 or 下一个快速修复/搜索列表项（q = Quickfix）
+  [d or ]d         上一个 or 下一个代码诊断（高频，d = Diagnostic）；Ctrl+w d 弹窗看当前行报错详情
+  K                LSP 悬浮查看光标下符号文档（高频，沿用 Vim 查手册语义，需启用 LSP）
+  grn              LSP 重命名符号（高频，n = Rename）
+  gra              LSP 代码修复/重构菜单（高频，a = Code Action）
+  grr              LSP 查看所有引用（高频，r = References）
+  gri              LSP 跳到接口/虚函数实现（i = Implementation）
+  grt              LSP 跳到类型定义（t = Type Definition）
+  gO               LSP 查看当前文件文档大纲/符号列表（O = Outline）
 
 B. 通用包围符插件（vim-surround）与 VSCodeVim 默认内置扩展（纯 Vim/Neovim 原生无）
-  ys<范围><符号>   给范围加包围符，如 ysiw" 给当前词加双引号（高频；vim-surround/VSCodeVim/IdeaVim 通用）
-  ds<符号>         删除包围符，如 ds" 删除外层双引号、ds) 删除圆括号（高频；同上）
-  cs<旧><新>       替换包围符，如 cs"' 把双引号改单引号、cs)] 把圆括号改方括号（高频；同上）
-  可视模式 S<符号> 给选中内容两边加上包围符，如选中后按 S"（高频；同上）
-  gh               悬停查看定义/文档/报错（VSCodeVim 专属；Neovim/LazyVim 用 K）
+  ys<范围><符号>   给范围加包围符，如 ysiw" 给当前词加双引号（高频，You Surround；vim-surround/VSCodeVim 通用）
+  ds<符号>         删除包围符，如 ds" 删除外层双引号、ds) 删除圆括号（高频，Delete Surround）
+  cs<旧><新>       替换包围符，如 cs"' 把双引号改单引号、cs)] 改方括号（高频，Change Surround）
+  可视模式 S<符号> 给选中内容两边加上包围符，如选中后按 S"（高频，Surround）
+  gh               悬停查看定义/文档/报错（Go Hover，VSCodeVim 专属；Neovim/LazyVim 用 K）
   gb               多光标选中下一个相同词，等价 Ctrl+D（高频；VSCodeVim 专属）
   可视模式 af      逐步扩大语法块选区（VSCodeVim 专属；Neovim 0.12 原生用 an / in）
   gC 配合范围      块注释，如 gCi)（VSCodeVim 扩展；Neovim 原生仅内置行注释 gc / gcc）
-  ii / ai / aI     缩进层级文本对象，如 vii / dai（VSCodeVim 默认内置 vim-indent-object）
+  ii / ai / aI     缩进层级文本对象，如 vii / dai（Inner/A Indent；VSCodeVim 默认内置）
   Shift+Esc        一键关闭补全/悬浮窗/提示框（VSCodeVim 专属）
 
 C. LazyVim 生态常用扩展（默认 <leader> 为空格 Space；停顿可看 which-key 提示）
